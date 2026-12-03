@@ -15,9 +15,9 @@ the Flask and container packaging used for a separate deployment experiment.
 - The Flask pages and API smoke routes run on Python 3.14.
 - The checked-in model artifact is retained for historical context, but model
   loading and inference are disabled in the current application code.
-- The image-capture route is an unauthenticated prototype that writes a single
-  local file. Do not expose it to untrusted traffic without redesigning its
-  authentication, validation, storage, retention, and privacy controls.
+- The [prototype walkthrough](app/templates/features.html) presents the original
+  diagrams. The archive does not request a camera or store submitted photos.
+  The retired capture endpoint returns HTTP 410 with a link to the walkthrough.
 - [`masky.app`](https://www.masky.app/) currently serves a separate coming-soon
   property. It is not built or deployed from this repository.
 
