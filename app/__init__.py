@@ -1,23 +1,9 @@
 # __init__.py is a special Python file that allows a directory to become
 # a Python package so it can be accessed using the 'import' statement.
 
-from datetime import datetime
-import json, os, re, base64
+from flask import Flask, render_template, send_from_directory, url_for
 from flask_marshmallow import Marshmallow
-from flask import (
-    Flask,
-    render_template,
-    request,
-    jsonify,
-    make_response,
-    send_from_directory,
-)
 from flask_wtf.csrf import CSRFProtect
-from werkzeug.utils import secure_filename
-
-# import app.predictor
-
-basedir = os.path.abspath(os.path.dirname(__file__))
 
 
 # Instantiate Flask extensions
@@ -72,18 +58,10 @@ def create_app(extra_config_settings={}):
     @application.route("/photo_capture", methods=["POST"])
     @csrf.exempt
     def process_capture():
-        req = request.get_json()
-        header, encoded = req["photo_cap"].split(",", 1)
-        binary_data = base64.b64decode(encoded)
-        image_name = "capture.jpeg"
-
-        with open(
-            os.path.join(application.config["IMAGE_UPLOADS"], image_name), "wb"
-        ) as f:
-            f.write(binary_data)
-            # facial recognition operations
-            response = {"msg": "success", "size": 20}
-
-        return make_response(jsonify(response=response), 200)
+        # Older clients can discover the walkthrough without sending a CSRF token.
+        return {
+            "message": "Photo capture is retired.",
+            "walkthrough": url_for("features"),
+        }, 410
 
     return application

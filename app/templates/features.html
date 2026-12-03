@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Masky</title>
-    <meta name="”description”" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <title>How the prototype worked · Masky</title>
+    <meta name="description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta name="keywords" content="" />
     <meta name="robots" content="index,follow" />
 
@@ -87,7 +87,7 @@
     <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:title" content="Masky" />
-    <meta property="og:description" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <meta property="og:description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta property="og:image" content="{{ url_for('static', filename = 'img/facebook_ML_Project_Image.png') }}" />
     <meta property="og:url" content="https://www.masky.app/" />
     <meta property="og:site_name" content="Masky" />
@@ -95,7 +95,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="https://www.masky.app/" />
     <meta name="twitter:title" content="Masky" />
-    <meta name="twitter:description" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <meta name="twitter:description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta name="twitter:image" content="{{ url_for('static', filename = 'img/twitter_ML_Project_Image.png') }}" />
 
     <link rel="stylesheet" href="{{ url_for('static', filename = 'css/features.css') }}" />
@@ -129,23 +129,29 @@
       </nav>
       <section class="content-top-body">
         <section class="top-features">
-          <h1>Features</h1>
-          <img src="{{ url_for('static', filename = 'assets/ML_Project_Overview.png') }}"/>
-          <br>
-          <p>
-            OpenCV provides the CascadeClassifier class that can be used to create a cascade
-            classifier for face detection. The constructor can take a filename as an argument
-            that specifies the XML file for a pre-trained model.
-            <br>
-            OpenCV provides a number of pre-trained models as part of the installation. These are available on your system and are also available on the OpenCV GitHub project.
-            <br>
-          </p>
-          <img src="{{ url_for('static', filename = 'assets/CNN_architecture.png') }}"/>
-          <br>
-          <p>
-            Use a cascade classifier to detect a face in a webcam window, extract the face and pass it to a convolutional neural network to classify the image as "mask" or "no mask".
-          </p>
+          <h1>How the prototype worked</h1>
+          <p class="intro">In 2020, our team explored how a computer could recognize a face mask.
+            The classifier is retired. These original project diagrams trace its design from a video frame to a prediction.</p>
+          <figure>
+            <img src="{{ url_for('static', filename='img/ML_Project_Overview.png') }}" width="1000" height="400"
+                 alt="A cascade classifier locates a face in a video frame. The cropped face is resized and passed to a neural network." />
+            <figcaption>
+              <h2>Find the face</h2>
+              <p>The first stage used OpenCV to locate a face and isolate the part of the frame the model would examine.</p>
+              <a href="{{ url_for('static', filename='img/ML_Project_Overview.png') }}">Open the face detection diagram at full size</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="{{ url_for('static', filename='img/CNN_architecture.png') }}" width="1000" height="400"
+                 alt="The cropped face passes through two convolution stages, then flatten and dense layers leading to mask and no-mask outputs." />
+            <figcaption>
+              <h2>Classify the crop</h2>
+              <p>The neural network combined features from the cropped image to predict one of two labels, “mask” or “no mask.”</p>
+              <a href="{{ url_for('static', filename='img/CNN_architecture.png') }}">Open the classification diagram at full size</a>
+            </figcaption>
+          </figure>
         </section>
+      </section>
     </div>
     <section id="content-middle">
       <section class="content-middle-body">

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Masky</title>
-    <meta name="”description”" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <meta name="description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta name="keywords" content="" />
     <meta name="robots" content="index,follow" />
 
@@ -87,7 +87,7 @@
     <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:title" content="Masky" />
-    <meta property="og:description" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <meta property="og:description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta property="og:image" content="{{ url_for('static', filename = 'img/facebook_ML_Project_Image.png') }}" />
     <meta property="og:url" content="https://www.masky.app/" />
     <meta property="og:site_name" content="Masky" />
@@ -97,7 +97,7 @@
     <meta property="og:url" content="https://www.masky.app/" />
     <meta name="twitter:creator" content="@JovaniPink" />
     <meta name="twitter:title" content="Masky" />
-    <meta name="twitter:description" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <meta name="twitter:description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta name="twitter:image" content="{{ url_for('static', filename = 'img/twitter_ML_Project_Image.png') }}" />
 
     <link rel="stylesheet" href="{{ url_for('static', filename = 'css/index.css') }}" />
@@ -133,11 +133,12 @@
       <section class="content-top-body">
         <aside>
           <h1>Masky</h1>
+          <p class="project-context">A 2020 student project in mask detection and data visualization.</p>
           <div>
-            <a href="#video-booth" type="button" id="button">Check Mask</a>
+            <a href="{{ url_for('features') }}" id="button">Explore the prototype</a>
           </div>
         </aside>
-        <img src="{{ url_for('static', filename = 'img/facemask.svg') }}" width="450" height="450" />
+        <img src="{{ url_for('static', filename = 'img/facemask.svg') }}" alt="" width="450" height="450" />
       </section>
     </div>
     <section id="content-middle">
@@ -175,39 +176,11 @@
           </p>
         </section>
       </section>
-      <div id="video-booth" class="card video-booth">
-        <div id="photo-booth">
-          <div id="capture-camera">
-            <img class="video-camera" src="{{ url_for('static', filename = 'img/video-camera.svg') }}"/>
-          </div>
-          <div id="results" style="display:none">
-            <!-- Your captured image will appear here... -->
-          </div>
-          <!-- A button for taking snaps -->
-          <div class="button-container">
-            <div id="pre-capture-buttons">
-              <!-- This button is shown before the user takes a snapshot -->
-              <button class="photo-booth--button-extend" type=button value="CAPTURE" onclick="startWebCam()">CAPTURE</button>
-            </div>
-            <div id="post-capture-buttons" style="display:none">
-              <!-- These buttons are shown after a snapshot is taken -->
-              <button id="retake" class="photo-booth--button" type=button value="&lt; RETAKE" onclick="restartCapture()" style="display:none">RETAKE</button>
-              <button id="process" class="photo-booth--button" type=button value="PROCESS &gt;" onclick="saveCapture()">PROCESS</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="mask">
-          <h2>Mask Detection Model</h2>
-          <br>
-          <p>
-            Click the capture button on the left to upload a photo from your webcam to our convolutional neural network
-            machine learning model that can detect masks on faces. Continue to read down below and explore how masks
-            can dramatically change the way COVID-19 spreads.
-          </p>
-        </div>
-      </div>
+      <section id="video-booth" class="card long prototype-card">
+        <h2>The mask-detection prototype</h2>
+        <p>Our team explored how a model could classify a face as wearing a mask.
+          <a href="{{ url_for('features') }}">Follow the process in the original diagrams.</a></p>
+      </section>
       <div id="chart" class="card long">
         <div>
           <label class="row half bigsplash">
@@ -319,79 +292,5 @@
     <script src="{{ url_for('static', filename = 'js/libraries/vue-observe-visibility.js') }}"></script>
     <script src="{{ url_for('static', filename = 'js/libraries/lambertw.js') }}"></script>
     <script src="{{ url_for('static', filename = 'js/vue-definitions.js') }}"></script>
-    <script src="{{ url_for('static', filename = 'js/libraries/webcam.js') }}"></script>
-    <script>
-      function startWebCam(){
-        /* Do things after DOM has fully loaded */
-        Webcam.set({
-        // live preview size
-        width: 320,
-        height: 240,
-
-        // device capture size
-        dest_width: 640,
-        dest_height: 480,
-
-        // final cropped size
-        crop_width: 640,
-        crop_height: 480,
-
-        // format and quality
-        image_format: "jpeg",
-        jpeg_quality: 100,
-
-        // flip horizontal (mirror mode)
-        flip_horiz: true,
-      });
-      Webcam.attach("#capture-camera");
-      document.querySelector("#pre-capture-buttons").style.display = "none";
-      document.querySelector("#post-capture-buttons").style.display = "";
-      }
-      function restartCapture() {
-        Webcam.attach("#capture-camera");
-        document.querySelector("#retake").style.display = "none";
-        document.querySelector("#process").style.display = "";
-      }
-      function saveCapture() {
-        // actually snap a photo from preview freeze.
-        Webcam.snap(function (dataURI) {
-          // display results in page
-
-          // shut down camera, stop capturing
-          Webcam.reset();
-
-          // Example POST method implementation:
-          async function postData(url = "", data = {}) {
-            // Default options are marked with *
-            const response = await fetch(url, {
-              method: "POST", // *GET, POST, PUT, DELETE, etc.
-              mode: "same-origin", // no-cors, *cors, same-origin
-              cache: "no-cache", // *default, no-cache, reload, force-cache, only-if-cached
-              credentials: "same-origin", // include, *same-origin, omit
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
-              // redirect: "follow", manual, *follow, error
-              referrerPolicy: "no-referrer", // no-referrer, *no-referrer-when-downgrade, origin, origin-when-cross-origin, same-origin, strict-origin, strict-origin-when-cross-origin, unsafe-url
-              body: JSON.stringify(data), // body data type must match "Content-Type" header
-            });
-            return response.json(); // parses JSON response into native JavaScript objects
-          }
-
-          postData(url = "/photo_capture", data = { photo_cap: dataURI }).then((data) => {
-            // swap buttons back to first set
-            document.querySelector("#retake").style.display = "";
-            document.querySelector("#process").style.display = "none";
-            // cancel preview freeze and return to live camera view
-            Webcam.unfreeze();
-            let element = document.createElement("p");
-            element.textContent = `${data}`;
-            document.querySelector("#capture-camera").appendChild(element)
-           // JSON data parsed by `data.json()` call
-          });
-        });
-      }
-    </script>
   </body>
 </html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Masky</title>
-    <meta name="”description”" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <meta name="description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta name="keywords" content="" />
     <meta name="robots" content="index,follow" />
 
@@ -87,7 +87,7 @@
     <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:title" content="Masky" />
-    <meta property="og:description" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <meta property="og:description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta property="og:image" content="{{ url_for('static', filename = 'img/facebook_ML_Project_Image.png') }}" />
     <meta property="og:url" content="https://www.masky.app/" />
     <meta property="og:site_name" content="Masky" />
@@ -95,7 +95,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="https://www.masky.app/" />
     <meta name="twitter:title" content="Masky" />
-    <meta name="twitter:description" content="Informative web site for COVID-19 and mask data with an automated mask detection app." />
+    <meta name="twitter:description" content="Explore a 2020 student project through its original mask-detection diagrams and public-health visualizations." />
     <meta name="twitter:image" content="{{ url_for('static', filename = 'img/twitter_ML_Project_Image.png') }}" />
 
     <link rel="stylesheet" href="{{ url_for('static', filename = '/css/about.css') }}" />
@@ -138,10 +138,8 @@
           </p>
           <br>
           <p>
-            This tools purpose is to give the user useful statics based on public COVID-19 data sets
-            to help them understand risks of the virus and the importance of wearing a mask. We also included a
-            fun widget that takes a photo of the user and analyses their face to see if they are wearing a mask.
-            Based on the outcome, useful facts are displayed on the screen.
+            We visualized public COVID-19 data and explored how a model could recognize a face mask.
+            Our <a href="{{ url_for('features') }}"><u>prototype walkthrough</u></a> shows how the team designed the classifier.
           </p>
         </section>
     </div>
